@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>First reading | Robert King’s portfolio</title>
+<style>
+:root{font:1rem/1.55 system-ui,sans-serif;color:#192e30;background:#fff}*{box-sizing:border-box}body{max-width:42rem;margin:0 auto;padding:1.2rem}h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:2.2rem}fieldset{margin:1.2rem 0;padding:1rem;border:1px solid #879b96}legend,label{font-weight:650}label{display:block;margin:.9rem 0 .25rem}select,textarea,button{font:inherit;max-width:100%}select,textarea{width:100%;border:1px solid #637977;border-radius:.25rem;padding:.5rem}button,.open{display:inline-block;background:#225c55;color:white;border:0;padding:.55rem .85rem;border-radius:.2rem;margin:.4rem .2rem .4rem 0}button{cursor:pointer}.quiet{background:#e5ecea;color:#153b35}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ad570d;outline-offset:2px}#status{min-height:1.5rem}p{margin:.65rem 0}button:disabled{opacity:.6}
+</style></head><body><h1>First reading</h1>
+<p>Choose one task you have not seen before. Open its source and report what you found in your own words. You can stop early. This page collects no names and sends no answers. Downloading a record saves it to this device for you to share if you choose.</p>
+<form id="session"><fieldset><legend>Before you begin</legend>
+<label for="task">Reading task</label><select id="task"><option value="portfolio">Professional introduction</option><option value="water">Public water claim</option><option value="author">Editorial decision</option></select>
+<label for="device">Device you are using</label><select id="device" required><option value="">Choose a device</option><option>Phone</option><option>Tablet</option><option>Computer</option></select>
+<label for="prior">Have you seen this project before?</label><select id="prior" required><option value="">Choose an answer</option><option>First visit</option><option>Seen before</option><option>Unsure</option></select><button id="begin" type="button">Start this task</button></fieldset>
+<fieldset id="active" hidden><legend id="title"></legend><p id="question"></p><a class="open" id="source" target="_blank" rel="noopener">Open the source in a new tab</a>
+<div><button type="button" id="found" class="quiet" disabled>I found my evidence</button> <span id="found-time" role="status"></span></div><p>When you have found a source you would cite, return here and mark the time before writing. If you get stuck, record where you stopped and choose “Stop early and download.”</p>
+<label for="answer">What would you tell someone who asked?</label><textarea rows="5" id="answer" maxlength="5000"></textarea>
+<label for="evidence">Which page or item led you there?</label><textarea rows="2" id="evidence" maxlength="2000"></textarea>
+<label for="obstacle">What was difficult to find or still unclear?</label><textarea rows="2" id="obstacle" maxlength="2000"></textarea>
+<label for="help">Did anyone guide your reading?</label><select id="help"><option value="">Choose an answer</option><option>No help</option><option>Received help</option></select>
+<button type="button" id="finish">Finish and download</button> <button type="button" class="quiet" id="stop">Stop early and download</button></fieldset></form>
+<p id="status" role="status" aria-live="polite"></p><a id="again" hidden>Download this record again</a> <button id="clear" type="button" class="quiet">Clear this session</button>
+<noscript>Please enable JavaScript to record a timed reading session.</noscript>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const tasks = {
+ portfolio: { title:"Professional introduction", href:"index.html", question:"A colleague has a minute to decide whether to look further. Find one piece of Robert’s work and its evidence. What did he contribute, what happened, and what can you tell from the evidence?"},
+ water: { title:"Public water claim", href:"https://kinrokin.github.io/data-center-water-audit/", question:"A resident asks where the 228-billion-gallon figure came from and what it tells their town. Find the period, the components and the original source you would use in your answer."},
+ author: { title:"Editorial decision", href:"https://github.com/Kinrokin/Author/tree/dcac66d8e6f78abe392de20400403c89bd9572cc#what-does-approving-a-rewrite-change", question:"You prefer a proposed rewrite, but the scene introduces a key you do not remember. What can you decide now, what happens to the saved chapter, and what would let you adopt the prose later?"}
+};
+const key="robert-king.first-reading.1";
+let entry=null;
+let recordUrl=null;
+function elapsed(start,end){
+ if(!end)return null;
+ const milliseconds=Date.parse(end)-Date.parse(start);
+ return Number.isFinite(milliseconds)&&milliseconds>=0?milliseconds/1000:null;
+}
+const answers=["answer","evidence","obstacle","help"];
+function say(text){$("status").textContent=text;}
+function persist(){
+ try{if(entry)sessionStorage.setItem(key,JSON.stringify(entry));else sessionStorage.removeItem(key);}
+ catch{say("This browser cannot keep a draft after reload. Download before closing this tab.");}
+}
+function render(){
+ const active=Boolean(entry), sealed=active&&entry.ended_at!==null;
+ if(recordUrl&&!sealed){URL.revokeObjectURL(recordUrl);recordUrl=null;$("again").removeAttribute("href");}
+ if(sealed&&!recordUrl)prepareDownload();
+ $("active").hidden=!active;$("begin").hidden=active;$("again").hidden=!sealed;
+ for(const id of ["task","device","prior"]){$(id).disabled=active;if(active)$(id).value=entry[id];}
+ if(!active)return;
+ const task=tasks[entry.task];$("title").textContent=task.title;$("question").textContent=task.question;$("source").href=task.href;
+ const located=Boolean(entry.evidence_found_at);
+ $("found").disabled=sealed||!entry.source_link_activated_at||located;
+ $("found-time").textContent=located?"Evidence time recorded.":"";
+ for(const id of answers){$(id).value=entry[id];$(id).disabled=sealed;}
+ $("finish").hidden=sealed;$("stop").hidden=sealed;
+}
+$("begin").onclick=()=>{
+ if(!$("session").reportValidity())return;
+ entry={edition:"first-reading-2",evidence_found_at:null,task:$("task").value,device:$("device").value,prior:$("prior").value,started_at:new Date().toISOString(),source_link_activated_at:null,ended_at:null,outcome:null,answer:"",evidence:"",obstacle:"",help:""};
+ persist();render();$("source").focus();
+};
+$("source").addEventListener("click",()=>{if(entry&&!entry.ended_at&&!entry.source_link_activated_at){entry.source_link_activated_at=new Date().toISOString();persist();$("found").disabled=false;}});
+$("found").onclick=()=>{
+ if(!entry||entry.ended_at||entry.evidence_found_at||!entry.source_link_activated_at)return;
+ entry.evidence_found_at=new Date().toISOString();persist();render();$("answer").focus();
+};
+for(const id of answers)$(id).addEventListener("input",()=>{if(entry&&!entry.ended_at){entry[id]=$(id).value;persist();}});
+function prepareDownload(){
+ const doc={...entry,source:tasks[entry.task].href,elapsed_seconds:Math.max(0,Math.round((Date.parse(entry.ended_at)-Date.parse(entry.started_at))/1000))};
+ if(entry.edition==="first-reading-2"){
+  doc.seconds_to_reported_evidence=elapsed(entry.started_at,entry.evidence_found_at);
+ }
+ recordUrl=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)+"\n"],{type:"application/json"}));
+ const link=$("again");
+ link.href=recordUrl;
+ link.download="first-reading-"+entry.task+"-"+entry.started_at.replace(/[:.]/g,"-")+".json";
+}
+function finish(outcome){
+ if(!entry||entry.ended_at)return;
+ for(const id of answers)entry[id]=$(id).value.trim();
+ if(outcome==="completed"&&(!entry.source_link_activated_at||!entry.answer||!entry.evidence||!entry.help)){say("Open the source, give your answer and evidence, and indicate any help. You can also stop early.");return;}
+ entry.ended_at=new Date().toISOString();entry.outcome=outcome;persist();render();$("again").click();say("Your reading record is ready to download.");
+}
+$("finish").onclick=()=>finish("completed");$("stop").onclick=()=>finish("stopped early");
+$("clear").onclick=()=>{if(entry&&!confirm("Clear the saved session from this tab?"))return;entry=null;persist();$("session").reset();render();say("Session cleared.");};
+try{
+ const value=JSON.parse(sessionStorage.getItem(key)||"null");
+ if(value&&Object.hasOwn(tasks,value.task)&&["first-reading-1","first-reading-2"].includes(value.edition)&&Number.isFinite(Date.parse(value.started_at))&&answers.every(id=>typeof value[id]==="string")){
+  if(value.edition==="first-reading-1"&&!value.ended_at){
+   value.edition="first-reading-2";value.evidence_found_at=null;
+  }
+  entry=value;
+ }
+}catch{}
+render();
+</script></body></html>

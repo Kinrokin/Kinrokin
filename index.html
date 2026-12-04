@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Robert King’s work in workflow reliability, applied AI evaluation and public-interest research. Four projects you can check for yourself.">
+  <title>Robert King | Selected work</title>
+  <style>
+    * { box-sizing: border-box }
+    :root { color: #203239; background: #fff; font: 1rem/1.52 Arial,sans-serif }
+    body { margin: 0 auto; max-width: 48rem; padding: clamp(1rem,4vw,3rem) }
+    header { border-bottom: 3px solid #246b60; padding-bottom: 1rem }
+    h1,h2 { font-family: Georgia,serif; line-height: 1.16; color: #172d31 }
+    h1 { font-size: clamp(2.6rem,7vw,3.35rem); margin: 0 0 .25rem }
+    header p { margin: .2rem 0 .65rem; max-width: 48ch; font-size: 1.2rem }
+    h2 { margin: 1.35rem 0 .25rem; font-size: 1.42rem }
+    p { margin: .3rem 0 .6rem }
+    a { color: #145c53; text-underline-offset: .17em }
+    a:focus-visible { outline: 3px solid #a64b05; outline-offset: 3px }
+    .sources { font-weight: 600 }
+    footer { border-top: 1px solid #a9b9b5; margin-top: 1.5rem; padding-top: .55rem; font-size: .92rem }
+    @page { size: Letter; margin: .66in .7in }
+    @media print {
+      :root { font-size: 12pt } body { max-width: none; padding: 0 }
+      h1 { font-size: 34pt } header { padding-bottom: .4rem } h2 { margin-top: .95rem }
+      .screen { display: none } section,footer { break-inside: avoid }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Robert King</h1>
+  <p>Workflow reliability, applied AI evaluation, and public-interest research</p>
+  <a class="screen" href="Robert-King-Selected-Work.pdf">Download the one-page portfolio (PDF)</a>
+</header>
+<main>
+  <section>
+    <h2>One pickup change, one handoff</h2>
+    <p>A family changes a school pickup. In my fictional JARVIS demonstration, the receiving program saves the change, then stops before confirming it. On restart it records the handoff once. The pickup itself stays on the family’s list until someone reports it finished.</p>
+    <p class="sources"><a href="https://github.com/Kinrokin/KJ_-kintsugi_jarvis-/blob/c73f1fbf1533be185fb2919316247ca39de36e0f/docs/RECOVERED_HANDOFF.md">Read the case</a> · <a href="https://github.com/Kinrokin/KJ_-kintsugi_jarvis-/blob/c73f1fbf1533be185fb2919316247ca39de36e0f/tools/household_handoff.py">Reproduce the interruption</a></p>
+  </section>
+  <section>
+    <h2>Where 228 billion gallons came from</h2>
+    <p>I traced a U.S. data-center water estimate for 2023 to two components. About 17.44 billion gallons were consumed at facilities and 210.15 billion were attributed to electricity generation. A community evaluating a new facility needs local records to answer its own water questions.</p>
+    <p class="sources"><a href="https://kinrokin.github.io/data-center-water-audit/">Read the article</a> · <a href="https://kinrokin.github.io/data-center-water-audit/evidence/sources.html#calculation">Check the arithmetic</a></p>
+  </section>
+  <section>
+    <h2>Replacing a shift without losing a shortage</h2>
+    <p>I built a fictional seven-day roster to test a scheduling repair. Replacing Monday’s guide fills that shift while Sunday’s lead seat stays open. If two reviewers propose different replacements, the second must review the newly approved roster before changing it.</p>
+    <p class="sources"><a href="https://github.com/Kinrokin/scheduling-workbook-example">Try the Excel workbook</a></p>
+  </section>
+  <section>
+    <h2>Keeping a writer’s decision intact</h2>
+    <p>In Author, I tied each AI rewrite to the source chapter and the writer’s decision. Two chapters received identical proposed text. After reopening the writing room, one kept its original and the other kept its approved rewrite.</p>
+    <p class="sources"><a href="https://github.com/Kinrokin/Author/releases/tag/v0.2.1">Run the offline demo</a></p>
+  </section>
+</main>
+<footer>
+  <a href="https://github.com/Kinrokin">Robert King on GitHub</a> · <a href="https://github.com/Kinrokin/Kinrokin/issues">Public project questions</a>
+  <span class="screen"> · <a href="first-reading.html">First-time reader exercise</a></span>
+</footer>
+</body>
+</html>
