@@ -3,7 +3,7 @@
 <style>
 :root{font:1rem/1.55 system-ui,sans-serif;color:#192e30;background:#fff}*{box-sizing:border-box}body{max-width:42rem;margin:0 auto;padding:1.2rem}h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:2.2rem}fieldset{margin:1.2rem 0;padding:1rem;border:1px solid #879b96}legend,label{font-weight:650}label{display:block;margin:.9rem 0 .25rem}select,textarea,button{font:inherit;max-width:100%}select,textarea{width:100%;border:1px solid #637977;border-radius:.25rem;padding:.5rem}button,.open{display:inline-block;background:#225c55;color:white;border:0;padding:.55rem .85rem;border-radius:.2rem;margin:.4rem .2rem .4rem 0}button{cursor:pointer}.quiet{background:#e5ecea;color:#153b35}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ad570d;outline-offset:2px}#status{min-height:1.5rem}p{margin:.65rem 0}button:disabled{opacity:.6}
 </style></head><body><h1>First reading</h1>
-<p>Choose one task you have not seen before. Open its source and report what you found in your own words. You can stop early. This page collects no names and sends no answers. Downloading a record saves it to this device for you to share if you choose.</p>
+<p>Choose one task you have not seen before. A saved response records the session. An independent reviewer checks its accuracy and evidence. Open its source and report what you found in your own words. You can stop early. This page collects no names and sends no answers. Downloading a record saves it to this device for you to share if you choose.</p>
 <form id="session"><fieldset><legend>Before you begin</legend>
 <label for="task">Reading task</label><select id="task"><option value="portfolio">Professional introduction</option><option value="water">Public water claim</option><option value="author">Editorial decision</option></select>
 <label for="device">Device you are using</label><select id="device" required><option value="">Choose a device</option><option>Phone</option><option>Tablet</option><option>Computer</option></select>
@@ -69,6 +69,9 @@ function prepareDownload(){
  if(entry.edition==="first-reading-2"){
   doc.seconds_to_reported_evidence=elapsed(entry.started_at,entry.evidence_found_at);
  }
+ doc.task_assessment="awaiting_independent_review";
+ doc.discovery_timing=entry.evidence_found_at?"reported":"unrecorded";
+ doc.assistance=entry.help==="No help"?"unassisted":entry.help==="Received help"?"assisted":"unknown";
  recordUrl=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)+"\n"],{type:"application/json"}));
  const link=$("again");
  link.href=recordUrl;
