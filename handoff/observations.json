@@ -1,0 +1,47 @@
+{
+  "ordinary_delivery": {
+    "newly_staged": 1,
+    "acknowledged": 1,
+    "local_receipts": 1,
+    "errors": [],
+    "transport": "locally_received"
+  },
+  "interruptions": [
+    {
+      "interruption": "before_local_commit",
+      "recovered_acknowledgments": 1,
+      "staged_candidates": 1,
+      "local_receipts": 1,
+      "after_review": "CANDIDATE",
+      "after_handoff_and_reopen": "OPEN",
+      "after_user_completion": "DONE",
+      "after_user_undo": "OPEN",
+      "receipts_at_interruption": 0,
+      "candidates_at_interruption": 0,
+      "new_candidates_on_recovery": 1,
+      "duplicates_on_recovery": 0,
+      "persisted_transport": "locally_received",
+      "live_provider_writes": 0
+    },
+    {
+      "interruption": "after_local_commit",
+      "recovered_acknowledgments": 1,
+      "staged_candidates": 1,
+      "local_receipts": 1,
+      "after_review": "CANDIDATE",
+      "after_handoff_and_reopen": "OPEN",
+      "after_user_completion": "DONE",
+      "after_user_undo": "OPEN",
+      "receipts_at_interruption": 1,
+      "candidates_at_interruption": 1,
+      "new_candidates_on_recovery": 0,
+      "duplicates_on_recovery": 1,
+      "persisted_transport": "locally_received",
+      "live_provider_writes": 0
+    }
+  ],
+  "suppressed_fault_checks": {
+    "before_local_commit": "interruption reached: expected ['SIMULATED_PROCESS_LOSS'], observed []",
+    "after_local_commit": "interruption reached: expected ['SIMULATED_PROCESS_LOSS'], observed []"
+  }
+}

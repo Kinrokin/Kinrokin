@@ -1,0 +1,5 @@
+quote_time,requested_units,quote_usd,decision,closing_cash_usd,closing_units
+1,2,0.01,filled,999.73,2
+2,3,5.00,filled,984.45,5
+3,7,4.99,filled,949.27,12
+4,1,0.01,refused at unit ceiling,949.27,12
