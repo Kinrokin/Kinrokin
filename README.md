@@ -12,4 +12,6 @@ A family changes a school pickup. In my fictional JARVIS demonstration, the rece
 - **Which shift is still open?** Change Monday's guide in my fictional seven-day Excel roster. Sunday stays visibly short. Try approving two competing edits and the second reviewer has to see the newly approved roster first. [Download the fictional Excel roster](https://raw.githubusercontent.com/Kinrokin/scheduling-workbook-example/f2a7b08ced906c871929982ff8ac0ff5f17e79a8/synthetic-week.xlsx)
 - **What can an AI rewrite change?** In Author, an editor can keep the original or adopt a rewrite tied to the exact chapter they reviewed. A late response cannot silently replace newer prose. [Try the two editorial decisions](https://kinrokin.github.io/Kinrokin/editor/)
 
+If a timeout leaves your team unsure whether a job ran twice, the pickup case shows how a reconstruction of what was saved leads to a repair and a regression test you can run. [Read the sample project brief](https://kinrokin.github.io/Kinrokin/handoff/#project-brief)
+
 [Selected work and printable portfolio](https://kinrokin.github.io/Kinrokin/) · [Five additional projects](https://kinrokin.github.io/Kinrokin/further-work/) · [Ask a public question about a project](https://github.com/Kinrokin/Kinrokin/issues)
