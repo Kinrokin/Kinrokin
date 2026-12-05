@@ -2,6 +2,8 @@
 
 I build and test software for everyday work, and I trace public claims back to their sources. My work spans workflow reliability, applied AI evaluation, and public-interest research.
 
+**Hiring and project inquiries** through Cauterwise LLC · [robert@cauterwise.com](mailto:robert@cauterwise.com)
+
 ## What happens when the reply goes missing?
 
 A family changes a school pickup. In my fictional JARVIS demonstration, the receiving program saves the change, then stops before confirming it. Restart the program and it records the handoff once. The pickup itself stays on the family's list until someone reports it finished. [Choose an interruption and inspect the recorded result](https://kinrokin.github.io/Kinrokin/handoff/)
